@@ -1,0 +1,204 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colour Trading Prediction</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+}
+
+header{
+background:#020617;
+padding:20px;
+font-size:28px;
+font-weight:bold;
+letter-spacing:1px;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+padding:20px;
+}
+
+.timer{
+font-size:34px;
+margin:20px 0;
+font-weight:bold;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+margin:25px 0;
+}
+
+.btn{
+padding:15px 30px;
+border:none;
+border-radius:10px;
+font-size:18px;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+.green{background:#16a34a;}
+.red{background:#dc2626;}
+.violet{background:#7c3aed;}
+
+.card{
+background:#020617;
+padding:20px;
+border-radius:12px;
+margin-top:20px;
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+.prediction-number{
+font-size:50px;
+font-weight:bold;
+margin:10px 0;
+}
+
+.history ul{
+list-style:none;
+padding:0;
+margin:0;
+}
+
+.history li{
+padding:8px;
+border-bottom:1px solid #1e293b;
+font-size:15px;
+}
+
+.telegram{
+margin-top:30px;
+}
+
+.telegram a{
+background:#0088cc;
+color:white;
+padding:14px 30px;
+text-decoration:none;
+border-radius:10px;
+font-size:18px;
+display:inline-block;
+animation:blink 1.5s infinite;
+}
+
+@keyframes blink{
+0%{opacity:1;}
+50%{opacity:0.6;}
+100%{opacity:1;}
+}
+
+footer{
+margin-top:30px;
+font-size:14px;
+color:#94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>Colour Trading Prediction</header>
+
+<div class="container">
+
+<div class="timer">
+Next Result In: <span id="time">30</span>s
+</div>
+
+<div class="buttons">
+<button class="btn green">Green</button>
+<button class="btn red">Red</button>
+<button class="btn violet">Violet</button>
+</div>
+
+<div class="card">
+<h2>Prediction</h2>
+<div class="prediction-number" id="number">0</div>
+<p>Colour: <span id="colour">Green</span></p>
+</div>
+
+<div class="card history">
+<h3>Prediction History</h3>
+<ul id="history"></ul>
+</div>
+
+<div class="telegram">
+<a href="https://t.me/tradetehejdjn" target="_blank">
+Join Telegram
+</a>
+</div>
+
+<footer>
+Colour Trading AI Predictor
+</footer>
+
+</div>
+
+<script>
+
+let time=30;
+
+function generatePrediction(){
+
+let number=Math.floor(Math.random()*10);
+let colour="Green";
+
+if(number==0 || number==5){
+colour="Violet";
+}
+else if(number%2==0){
+colour="Red";
+}
+else{
+colour="Green";
+}
+
+document.getElementById("number").innerText=number;
+document.getElementById("colour").innerText=colour;
+
+let li=document.createElement("li");
+li.innerText="Number: "+number+" | Colour: "+colour;
+
+document.getElementById("history").prepend(li);
+
+}
+
+setInterval(function(){
+
+time--;
+document.getElementById("time").innerText=time;
+
+if(time<=0){
+generatePrediction();
+time=30;
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
+```
